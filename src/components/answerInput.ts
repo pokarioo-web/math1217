@@ -42,7 +42,8 @@ function isDigit(k: KeypadKey): boolean {
 }
 
 export function pressKey(s: AnswerInputState, key: KeypadKey): AnswerInputState {
-  if (key === 'clear') return { ...EMPTY_INPUT, mode: s.mode, field: fieldOrder(s.mode)[0]! };
+  // 전체 지우기: 분수 칸은 닫고 일반 입력으로 (대분수는 '대분수' 키로 켜고 끄므로 칸을 비우기만 한다)
+  if (key === 'clear') return s.mode === 'mixed' ? { ...EMPTY_INPUT, mode: 'mixed' } : { ...EMPTY_INPUT };
 
   if (key === 'mixed') {
     if (s.mode === 'mixed') return { ...EMPTY_INPUT };
