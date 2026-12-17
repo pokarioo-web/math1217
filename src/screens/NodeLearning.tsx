@@ -41,9 +41,14 @@ function StepIndicator({ step, viewing, onSelect }: { step: Step; viewing: Step;
         const n = (i + 1) as Step;
         const done = n < step;
         const cls = [done ? 'step-done' : n === step ? 'step-now' : '', n === viewing && 'step-viewing'].filter(Boolean).join(' ');
+        // D23: 통과 = 초록 + ✓, 지금 = 파랑, 아직 = 회색
         const content = (
           <>
-            <span className="step-no">{n}</span> {name}
+            <span className="step-no" aria-hidden={done || undefined}>
+              {done ? '✓' : n}
+            </span>{' '}
+            {name}
+            {done && <span className="sr-only"> (통과)</span>}
           </>
         );
         return (
