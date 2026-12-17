@@ -44,7 +44,9 @@ export function AnswerBox({ input, unit, shake, status, onSelectField }: Props) 
           </>
         ) : (
           <span className="frac-wrap">
-            <Slot value={input.whole} active={input.field === 'whole'} onClick={() => onSelectField('whole')} label="자연수 칸" />
+            {input.mode === 'mixed' && (
+              <Slot value={input.whole} active={input.field === 'whole'} onClick={() => onSelectField('whole')} label="자연수 칸" />
+            )}
             <span className="frac">
               <Slot value={input.num} active={input.field === 'num'} onClick={() => onSelectField('num')} label="분자 칸" />
               <span className="frac-bar" aria-hidden="true" />

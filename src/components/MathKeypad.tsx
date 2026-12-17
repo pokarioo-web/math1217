@@ -4,6 +4,8 @@ import type { KeypadKey } from './answerInput';
 
 interface Props {
   mixedMode: boolean;
+  /** 분수·대분수 칸에 입력 중이면 '분수' 키가 '다음 칸'이 된다 */
+  slotMode?: boolean;
   onKey: (k: KeypadKey) => void;
   onSubmit: () => void;
   submitLabel?: string;
@@ -36,7 +38,7 @@ const ROWS: { key: KeypadKey; label: string; aria?: string; cls?: string }[][] =
   ],
 ];
 
-export function MathKeypad({ mixedMode, onKey, onSubmit, submitLabel = '확인' }: Props) {
+export function MathKeypad({ mixedMode, slotMode = mixedMode, onKey, onSubmit, submitLabel = '확인' }: Props) {
   return (
     <div className="keypad" role="group" aria-label="수학 키패드">
       {ROWS.flat().map(({ key, label, aria, cls }) => (
@@ -50,7 +52,7 @@ export function MathKeypad({ mixedMode, onKey, onSubmit, submitLabel = '확인' 
           onPointerDown={(e) => e.preventDefault()}
           onClick={() => onKey(key)}
         >
-          {key === '/' && mixedMode ? '다음 칸' : label}
+          {key === '/' && slotMode ? '다음 칸' : label}
         </button>
       ))}
       <button type="button" className="key key-submit" onPointerDown={(e) => e.preventDefault()} onClick={onSubmit}>

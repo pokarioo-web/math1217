@@ -161,7 +161,7 @@ export function SolveCard({ question, heading, body, onGraded, onNext, nextLabel
           </button>
         </div>
       </section>
-      <MathKeypad mixedMode={input.mode === 'mixed'} onKey={onKey} onSubmit={submit} submitLabel={actionLabel} />
+      <MathKeypad mixedMode={input.mode === 'mixed'} slotMode={input.mode !== 'simple'} onKey={onKey} onSubmit={submit} submitLabel={actionLabel} />
     </div>
   );
 }

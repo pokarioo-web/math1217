@@ -5,7 +5,6 @@ const type = (keys: KeypadKey[], s = EMPTY_INPUT) => keys.reduce(pressKey, s);
 
 describe('일반 모드', () => {
   it('키를 이어 붙인다', () => {
-    expect(serialize(type(['3', '/', '4']))).toBe('3/4');
     expect(serialize(type(['1', '.', '5']))).toBe('1.5');
     expect(serialize(type(['3', ':', '2']))).toBe('3:2');
   });
@@ -22,15 +21,59 @@ describe('일반 모드', () => {
   });
 });
 
-describe('대분수 모드', () => {
-  it('자연수 → 분자 → 분모 순서로 입력한다', () => {
-    expect(serialize(type(['mixed', '1', '/', '1', '/', '4']))).toBe('1 1/4');
+describe('분수 모드 (D24: 분모 먼저)', () => {
+  it("'분수'를 먼저 누르면 분모 칸부터 입력한다", () => {
+    const s = type(['/']);
+    expect(s).toMatchObject({ mode: 'fraction', field: 'den' });
+    expect(serialize(type(['4', '/', '3'], s))).toBe('3/4');
   });
 
-  it('먼저 친 자연수를 자연수 칸으로 옮긴다', () => {
+  it('숫자를 먼저 쳤으면 그 숫자는 분자, 커서는 분모 칸', () => {
+    const s = type(['3', '/']);
+    expect(s).toMatchObject({ mode: 'fraction', num: '3', field: 'den' });
+    expect(serialize(type(['4'], s))).toBe('3/4');
+  });
+
+  it('분자 칸이 비었을 때 지우기를 누르면 분모 칸으로 돌아간다', () => {
+    expect(type(['/', '5', '/', 'back'])).toMatchObject({ den: '', field: 'den' });
+  });
+
+  it('빈 분모 칸에서 지우기를 누르면 분수 칸을 닫고 먼저 친 숫자를 돌려준다', () => {
+    expect(type(['3', '/', 'back'])).toEqual({ ...EMPTY_INPUT, simple: '3' });
+    expect(type(['/', 'back'])).toEqual(EMPTY_INPUT);
+  });
+
+  it('칸을 눌러 분자부터 쓸 수도 있다', () => {
+    const s = selectField(type(['/']), 'num');
+    expect(serialize(type(['2'], s))).toBe('2/');
+    expect(selectField(s, 'whole').field).toBe('num'); // 분수에는 자연수 칸이 없다
+  });
+
+  it('전체 지우기는 분수 칸을 비우고 분모 칸으로', () => {
+    expect(type(['/', '4', '/', '3', 'clear'])).toMatchObject({ mode: 'fraction', num: '', den: '', field: 'den' });
+  });
+
+  it('비·소수를 쓰는 중에는 / 를 글자로 이어 붙인다', () => {
+    expect(serialize(type(['1', ':', '2', '/', '3']))).toBe('1:2/3');
+    expect(serialize(type(['0', '.', '5', '/']))).toBe('0.5/');
+  });
+
+  it('분수를 쓰다 대분수 키를 누르면 분모·분자는 두고 자연수 칸으로', () => {
+    const s = type(['/', '4', '/', '3', 'mixed']);
+    expect(s).toMatchObject({ mode: 'mixed', field: 'whole', den: '4', num: '3' });
+    expect(serialize(type(['2'], s))).toBe('2 3/4');
+  });
+});
+
+describe('대분수 모드', () => {
+  it('자연수 → 분모 → 분자 순서로 입력한다 (D24)', () => {
+    expect(serialize(type(['mixed', '1', '/', '4', '/', '1']))).toBe('1 1/4');
+  });
+
+  it('먼저 친 자연수를 자연수 칸으로 옮기고 분모 칸으로', () => {
     const s = type(['2', 'mixed']);
-    expect(s).toMatchObject({ mode: 'mixed', whole: '2', field: 'num' });
-    expect(serialize(type(['3', '/', '5'], s))).toBe('2 3/5');
+    expect(s).toMatchObject({ mode: 'mixed', whole: '2', field: 'den' });
+    expect(serialize(type(['5', '/', '3'], s))).toBe('2 3/5');
   });
 
   it('빈 칸에서 지우기를 누르면 앞 칸으로 돌아가 지운다', () => {
@@ -39,7 +82,7 @@ describe('대분수 모드', () => {
   });
 
   it('칸을 눌러 선택할 수 있다', () => {
-    const s = selectField(type(['mixed', '1', '/', '2', '/', '3']), 'num');
+    const s = selectField(type(['mixed', '1', '/', '3', '/', '2']), 'num');
     expect(serialize(type(['back', '5'], s))).toBe('1 5/3');
   });
 
@@ -61,6 +104,8 @@ describe('저장된 답 복원', () => {
     expect(serialize(fromString('1 1/4'))).toBe('1 1/4');
     expect(fromString('1 1/4').mode).toBe('mixed');
     expect(serialize(fromString('3/4'))).toBe('3/4');
+    expect(fromString('3/4').mode).toBe('fraction');
+    expect(serialize(fromString('1:2'))).toBe('1:2');
   });
 });
 

@@ -164,7 +164,7 @@ export function DiagnosticScreen({ unit, session, onChange, onFinish }: Props) {
           </div>
         </section>
 
-        <MathKeypad mixedMode={input.mode === 'mixed'} onKey={onKey} onSubmit={submit} submitLabel={isLast ? '결과' : '확인'} />
+        <MathKeypad mixedMode={input.mode === 'mixed'} slotMode={input.mode !== 'simple'} onKey={onKey} onSubmit={submit} submitLabel={isLast ? '결과' : '확인'} />
       </div>
     </main>
   );
