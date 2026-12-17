@@ -138,13 +138,19 @@ export function SolveCard({ question, heading, body, onGraded, onNext, nextLabel
               // D16: 다시 풀 때는 정답을 숨기고 힌트만 준다
               <div className="popup-hint">
                 <p className="popup-hint-label">힌트</p>
-                <p>{result.feedback}</p>
-                {question.hint && question.hint !== result.feedback && <p>{question.hint}</p>}
+                <p>
+                  <MathText text={result.feedback} emphasize />
+                </p>
+                {question.hint && question.hint !== result.feedback && (
+                  <p>
+                    <MathText text={question.hint} emphasize />
+                  </p>
+                )}
               </div>
             ) : (
               <p>
                 {result.category && <strong className={`category category-${result.category}`}>{CATEGORY_LABEL[result.category]}</strong>}{' '}
-                {result.feedback}
+                <MathText text={result.feedback} emphasize />
               </p>
             )}
             {!retryOnWrong && (

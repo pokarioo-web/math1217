@@ -112,13 +112,13 @@ function ConceptCard({ step, no, scrollOnShow = false }: { step: ConceptStep; no
       <span className="concept-no">{no}</span>
       <p className="concept-kind">{KIND_LABEL[kind]}</p>
       <p>
-        <MathText text={step.text} />
+        <MathText text={step.text} emphasize />
       </p>
       {step.diagram && <Diagram diagram={step.diagram} />}
       {step.reveal &&
         (revealed ? (
           <p className="concept-reveal">
-            <MathText text={step.reveal} />
+            <MathText text={step.reveal} emphasize />
           </p>
         ) : (
           <button type="button" className="btn btn-ghost concept-reveal-btn" onClick={() => setRevealed(true)}>
@@ -171,7 +171,7 @@ function ExampleView({ node, onDone, review = false }: { node: PrerequisiteNode;
       <ol className="example-steps">
         {ex.steps.slice(0, shown).map((s, i) => (
           <li key={i}>
-            <MathText text={s} />
+            <MathText text={s} emphasize />
           </li>
         ))}
       </ol>

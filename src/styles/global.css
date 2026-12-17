@@ -1812,3 +1812,14 @@ body {
     padding-bottom: 48px;
   }
 }
+/* 설명 글 속 중요한 수학 용어 (D25) */
+.key-term {
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.concept-card .key-term,
+.example-steps .key-term {
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-caution) 28%, transparent) 62%);
+  padding: 0 1px;
+}

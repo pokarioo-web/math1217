@@ -1,6 +1,7 @@
 // 문장 속 분수("3/4", "2 2/5")를 세로 분수(frac-bar)로 그린다 (PRD 5.1)
 
 import type { ReactNode } from 'react';
+import { splitKeyTerms } from './keyTerms';
 
 /** 화면낭독기용 읽기: "2와 4분의 1" */
 function spoken(num: ReactNode, den: ReactNode, whole?: ReactNode): string | undefined {
@@ -30,12 +31,27 @@ export function Fraction({ num, den, whole }: { num: ReactNode; den: ReactNode; 
 const TOKEN = /(\([^()]+\)\/(?:\([^()]+\)|\d+)|\d+ \d+\/\d+|\d+\/\d+)/g;
 const EXPR = /^\(([^()]+)\)\/(?:\(([^()]+)\)|(\d+))$/;
 
-export function MathText({ text }: { text: string }) {
+/**
+ * emphasize: 설명 글(개념·예제 풀이·힌트)에서 중요한 수학 용어를 굵게 (D25).
+ * 문제 글에는 쓰지 않는다 (굵은 글씨가 힌트처럼 보일 수 있다).
+ */
+export function MathText({ text, emphasize = false }: { text: string; emphasize?: boolean }) {
   const parts = text.split(TOKEN);
   return (
     <>
       {parts.map((part, i) => {
-        if (i % 2 === 0) return part;
+        if (i % 2 === 0) {
+          if (!emphasize) return part;
+          return splitKeyTerms(part).map((p, j) =>
+            p.key ? (
+              <strong key={`${i}-${j}`} className="key-term">
+                {p.text}
+              </strong>
+            ) : (
+              p.text
+            ),
+          );
+        }
         const expr = EXPR.exec(part);
         if (expr) return <Fraction key={i} num={expr[1]} den={expr[2] ?? expr[3]} />;
         const mixed = /^(\d+) (\d+)\/(\d+)$/.exec(part);
