@@ -1,0 +1,68 @@
+/* 디자인 토큰 (PRD 5.1, 5.2). 테마는 <html data-theme="light|dark">로 전환한다. */
+
+:root,
+[data-theme='light'] {
+  --color-bg: #f7fafc;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+
+  --color-primary: #3b82f6;
+  --color-primary-soft: #dbeafe;
+  --color-correct: #10b981;
+  --color-correct-soft: #d1fae5;
+  --color-incorrect: #f43f5e;
+  --color-incorrect-soft: #ffe4e6;
+  --color-caution: #f59e0b;
+  --color-caution-soft: #fef3c7;
+
+  --color-border: #e2e8f0;
+  --shadow-card: 0 1px 3px rgb(15 23 42 / 0.06), 0 6px 16px rgb(15 23 42 / 0.06);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+
+  --color-primary: #60a5fa;
+  --color-primary-soft: #1e3a8a;
+  --color-correct: #34d399;
+  --color-correct-soft: #064e3b;
+  --color-incorrect: #fb7185;
+  --color-incorrect-soft: #881337;
+  --color-caution: #fbbf24;
+  --color-caution-soft: #78350f;
+
+  --color-border: #334155;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.25);
+
+  color-scheme: dark;
+}
+
+:root {
+  --radius-card: 18px;
+  --radius-control: 12px;
+
+  /* D5: 색상과 함께 쓰는 형태 단서 */
+  --border-normal: 1.5px;
+  --border-strong: 3px;
+
+  --font-body: 'Pretendard Variable', Pretendard, 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  --font-math-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  --font-math-spacing: 0.04em;
+
+  --touch-min: 44px;
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
