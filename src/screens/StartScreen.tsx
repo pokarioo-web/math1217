@@ -43,7 +43,7 @@ function CharacterPicker({ current, onStart, onClose }: Props & { onClose: () =>
         <h2 id="pick-title" className="popup-title">
           함께 공부할 친구를 골라 주세요
         </h2>
-        <div className="picker-options" role="radiogroup" aria-labelledby="pick-title">
+        <div className={`picker-options${picked ? '' : ' picker-waiting'}`} role="radiogroup" aria-labelledby="pick-title">
           {OPTIONS.map((c, i) => (
             <button
               key={c}
@@ -56,6 +56,11 @@ function CharacterPicker({ current, onStart, onClose }: Props & { onClose: () =>
               onClick={() => setPicked(c)}
             >
               <img src={characterSrc(c, 'hello')} alt="" width={160} height={160} />
+              {picked === c && (
+                <span className="picker-check" aria-hidden="true">
+                  ✓
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -63,7 +68,7 @@ function CharacterPicker({ current, onStart, onClose }: Props & { onClose: () =>
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             닫기
           </button>
-          <button type="button" className="btn btn-primary" disabled={!picked} onClick={() => picked && onStart(picked)}>
+          <button type="button" className="btn btn-primary cta" disabled={!picked} onClick={() => picked && onStart(picked)}>
             이 친구와 시작하기
           </button>
         </div>

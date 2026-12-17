@@ -150,7 +150,7 @@ export function ResultScreen({ unit, result, progress, onHome, onRetake, onSkip,
           <div className="btn-row">
             <button
               type="button"
-              className="btn btn-primary btn-large"
+              className="btn btn-primary btn-large cta"
               onClick={() => onStartRemediation(inProgress ? undefined : ordered)}
             >
               {inProgress ? '선수학습 이어 하기' : `바로 시작: ${nodeLabel(first)}`}

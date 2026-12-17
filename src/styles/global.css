@@ -1823,3 +1823,253 @@ body {
   background: linear-gradient(transparent 62%, color-mix(in srgb, var(--color-caution) 28%, transparent) 62%);
   padding: 0 1px;
 }
+/* ───────── 눌러야 할 버튼 안내 움직임 (D26) ─────────
+   학생이 다음으로 가려면 눌러야 하는 버튼(.cta)에: 빛이 쓱 지나가는 반짝임 + 톡톡 누르는 손가락.
+   움직임 줄이기 설정을 켠 기기에서는 손가락만 가만히 보여 준다. */
+
+.btn-primary.cta {
+  position: relative;
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.5) 50%, transparent 60%),
+    var(--glass-primary);
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0, 0 0;
+  animation: cta-shine 3.4s ease-in-out 0.6s infinite;
+}
+
+.btn-primary.cta::after {
+  content: '👆';
+  position: absolute;
+  right: 6px;
+  bottom: -16px;
+  font-size: 24px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgb(15 23 42 / 0.25));
+  pointer-events: none;
+  animation: cta-tap 1.3s ease-in-out infinite;
+}
+
+.btn-primary.cta:disabled {
+  animation: none;
+  background-image: var(--glass-primary);
+}
+
+.btn-primary.cta:disabled::after {
+  display: none;
+}
+
+@keyframes cta-shine {
+  0%,
+  55% {
+    background-position: 120% 0, 0 0;
+  }
+  100% {
+    background-position: -20% 0, 0 0;
+  }
+}
+
+@keyframes cta-tap {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-12deg);
+  }
+  50% {
+    transform: translate(-4px, -8px) rotate(-12deg) scale(0.9);
+  }
+}
+
+/* 초기화면 그림 속 '캐릭터 선택하기' 버튼에도 손가락 */
+.start-hotspot::after {
+  content: '👆';
+  color: #000; /* 버튼 글자는 투명이라 그대로 물려받으면 손가락도 안 보인다 */
+  position: absolute;
+  right: -4%;
+  bottom: -38%;
+  font-size: clamp(18px, 2.6vw, 34px);
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgb(15 23 42 / 0.25));
+  pointer-events: none;
+  animation: cta-tap 1.3s ease-in-out infinite;
+}
+
+/* 캐릭터 고르기: 아직 안 골랐으면 두 친구가 번갈아 살짝 들썩, 고른 친구는 폴짝 + ✓ */
+.picker-option {
+  position: relative;
+}
+
+.picker-option img {
+  transition: transform var(--duration-base);
+}
+
+.picker-option:hover img {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.picker-waiting .picker-option img {
+  animation: picker-bob 1.6s ease-in-out infinite;
+}
+
+.picker-waiting .picker-option:nth-child(2) img {
+  animation-delay: 0.8s;
+}
+
+.picker-selected img {
+  animation: picker-jump 0.5s ease-out;
+}
+
+.picker-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgb(37 99 235 / 0.4);
+  animation: popup-in var(--duration-base) ease-out;
+}
+
+@keyframes picker-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes picker-jump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.06);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 단원 카드: 아직 안 본 단원의 '진단평가 시작하기'를 화살표가 움직이는 알약으로 */
+.unit-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--glass-primary);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: var(--glass-primary-shadow);
+}
+
+.unit-go::after {
+  content: '▶';
+  font-size: 0.7em;
+  animation: unit-go-nudge 1.2s ease-in-out infinite;
+}
+
+@keyframes unit-go-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary.cta,
+  .btn-primary.cta::after,
+  .start-hotspot::after,
+  .picker-waiting .picker-option img,
+  .picker-selected img,
+  .unit-go::after {
+    animation: none;
+  }
+}
+/* ───────── 수학 계단: 지금 있는 계단 (D27) ─────────
+   노랑 테두리에서 빛이 퍼져 나가는 고리 + '지금 여기' 표시 + 내 캐릭터가 콩콩 뛴다. */
+
+.ladder-card.node-active {
+  position: relative;
+  animation: here-glow 1.8s ease-out infinite;
+}
+
+.here-marker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.here-avatar {
+  flex: none;
+  object-fit: contain;
+  animation: here-hop 0.9s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.here-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-caution);
+  color: #422006;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.here-badge::before {
+  content: '📍 ';
+}
+
+@keyframes here-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-caution) 55%, transparent), var(--shadow-card);
+  }
+  70% {
+    box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-caution) 0%, transparent), var(--shadow-card);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-caution) 0%, transparent), var(--shadow-card);
+  }
+}
+
+@keyframes here-hop {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  35% {
+    transform: translateY(-6px) scaleY(1.04);
+  }
+  60% {
+    transform: translateY(0) scaleY(0.92);
+  }
+}
+
+/* 가로 스크롤 맵에서는 빛 고리가 잘리지 않게 여유를 둔다 */
+@media (max-width: 1099px) {
+  .ladder-compact {
+    padding: 12px 14px;
+    margin: -12px -14px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ladder-card.node-active,
+  .here-avatar {
+    animation: none;
+  }
+  .ladder-card.node-active {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-caution) 45%, transparent);
+  }
+}

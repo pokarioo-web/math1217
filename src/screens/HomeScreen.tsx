@@ -52,7 +52,7 @@ function UnitCard({ meta, progress, onOpen }: { meta: UnitMeta; progress: Progre
             최근 <strong>{record.lastScore}</strong>/10
           </span>
         ) : (
-          <span className="muted">진단평가 시작하기</span>
+          <span className="unit-go">진단평가 시작하기</span>
         )}
       </span>
       {total > 0 && <ProgressBar value={mastered} max={total} label={`${meta.title} 선수 계열 정복 진행률`} />}
@@ -85,7 +85,7 @@ export function HomeScreen({ progress, onOpenUnit, onResume, onDiscardSession, o
               : '선수학습 계단을 오르는 중이에요.'}
           </p>
           <div className="btn-row">
-            <button type="button" className="btn btn-primary" onClick={onResume}>
+            <button type="button" className="btn btn-primary cta" onClick={onResume}>
               이어서 풀기
             </button>
             {session.kind === 'diagnostic' && (

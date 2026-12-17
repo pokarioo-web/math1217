@@ -77,7 +77,7 @@ export function CharacterPopup({ mood, title, children, actions, tone = 'info', 
               key={a.label}
               ref={a === primary ? primaryRef : undefined}
               type="button"
-              className={`btn ${a === primary ? 'btn-primary' : 'btn-ghost'}`}
+              className={`btn ${a === primary ? 'btn-primary cta' : 'btn-ghost'}`}
               onClick={a.onClick}
             >
               {a.label}

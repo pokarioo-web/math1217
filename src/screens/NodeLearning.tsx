@@ -139,11 +139,11 @@ function ConceptView({ node, onDone, review = false }: { node: PrerequisiteNode;
       ))}
       <div className="btn-row concept-actions">
         {all ? (
-          <button type="button" className="btn btn-primary" onClick={onDone}>
+          <button type="button" className="btn btn-primary cta" onClick={onDone}>
             {review ? '하던 단계로 돌아가기' : '대표 예제 풀어 보기'}
           </button>
         ) : (
-          <button type="button" className="btn btn-primary" onClick={() => setShown((n) => n + 1)}>
+          <button type="button" className="btn btn-primary cta" onClick={() => setShown((n) => n + 1)}>
             다음 개념 보기 ({shown}/{node.conceptSteps.length})
           </button>
         )}
@@ -157,7 +157,7 @@ function ExampleView({ node, onDone, review = false }: { node: PrerequisiteNode;
   const [shown, setShown] = useState(review ? (ex?.steps.length ?? 1) : 1);
   if (!ex) {
     return (
-      <button type="button" className="btn btn-primary" onClick={onDone}>
+      <button type="button" className="btn btn-primary cta" onClick={onDone}>
         기초 연습으로
       </button>
     );
@@ -182,7 +182,7 @@ function ExampleView({ node, onDone, review = false }: { node: PrerequisiteNode;
       <section className="question-card card">
         <p className="question-no">대표 예제</p>
         {body}
-        <button type="button" className="btn btn-primary" onClick={() => setShown((n) => n + 1)}>
+        <button type="button" className="btn btn-primary cta" onClick={() => setShown((n) => n + 1)}>
           풀이 다음 단계 보기
         </button>
       </section>
@@ -251,7 +251,7 @@ function PracticeView({
       {extra && !review && (
         <div className="practice-extra">
           <span>추가 연습 {extraCount}문제</span>
-          <button type="button" className="btn btn-primary" onClick={onQuiz}>
+          <button type="button" className="btn btn-primary cta" onClick={onQuiz}>
             확인 퀴즈 풀기
           </button>
         </div>
