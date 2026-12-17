@@ -1787,3 +1787,28 @@ body {
 .steps .step-viewing {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
+/* 개념 보기: '다음 개념 보기' 버튼이 카드에 밀려 화면 밖으로 잘리지 않게 화면 아래에 붙인다 */
+.concept-card {
+  scroll-margin-top: 92px; /* 고정 헤더 아래로 */
+}
+
+.concept-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  justify-content: center;
+  padding: 12px 0 calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none; /* 버튼 둘레의 빈 곳은 뒤 카드를 그대로 누를 수 있게 */
+}
+
+.concept-actions .btn {
+  min-width: min(320px, 100%);
+  pointer-events: auto;
+}
+
+/* 좁은 화면에서 키패드 자리(아래 330px)는 키패드가 있을 때만 비워 둔다 (개념 보기에는 키패드가 없다) */
+@media (max-width: 767px), (orientation: portrait) and (max-width: 1024px) {
+  .remediation:not(:has(.keypad)) {
+    padding-bottom: 48px;
+  }
+}

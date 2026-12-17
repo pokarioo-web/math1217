@@ -98,14 +98,15 @@ const KIND_LABEL: Record<ConceptKind, string> = {
   think: '생각해 보기',
 };
 
-function ConceptCard({ step, no }: { step: ConceptStep; no: number }) {
+function ConceptCard({ step, no, scrollOnShow = false }: { step: ConceptStep; no: number; scrollOnShow?: boolean }) {
   const kind = step.kind ?? 'idea';
   const [revealed, setRevealed] = useState(false);
   const ref = useRef<HTMLElement>(null);
-  // 새 카드가 나오면 화면 안으로 스크롤
+  // '다음 개념 보기'로 새로 나온 카드는 머리가 헤더 바로 아래 오도록 스크롤한다.
+  // 버튼은 화면 아래에 붙어 있으므로(.concept-actions) 카드를 읽고 바로 누를 수 있다.
   useEffect(() => {
-    if (no > 1) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [no]);
+    if (scrollOnShow) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [scrollOnShow]);
   return (
     <article ref={ref} className={`concept-card card concept-${kind}`}>
       <span className="concept-no">{no}</span>
@@ -134,9 +135,9 @@ function ConceptView({ node, onDone, review = false }: { node: PrerequisiteNode;
   return (
     <section className="concept">
       {node.conceptSteps.slice(0, shown).map((c, i) => (
-        <ConceptCard key={i} step={c} no={i + 1} />
+        <ConceptCard key={i} step={c} no={i + 1} scrollOnShow={!review && i > 0 && i === shown - 1} />
       ))}
-      <div className="btn-row">
+      <div className="btn-row concept-actions">
         {all ? (
           <button type="button" className="btn btn-primary" onClick={onDone}>
             {review ? '하던 단계로 돌아가기' : '대표 예제 풀어 보기'}
