@@ -537,8 +537,21 @@ h2 {
   }
 }
 
-.picker-popup {
-  width: min(480px, 100%);
+.popup.picker-popup {
+  width: min(560px, 100%);
+  padding: 28px 28px 34px;
+}
+
+.picker-popup .picker-options {
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+
+.picker-popup .picker-option img {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  aspect-ratio: 1;
 }
 .btn-large {
   width: 100%;
@@ -2072,4 +2085,12 @@ body {
   .ladder-card.node-active {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-caution) 45%, transparent);
   }
+}
+/* 팝업 안 주 버튼의 손가락(👆)이 팝업 아래 끝을 넘어 세로 스크롤이 깜빡이지 않도록 아래 여백을 넉넉히 (D26 보완) */
+.popup:has(.cta) {
+  padding-bottom: 34px;
+}
+
+.popup .btn-primary.cta::after {
+  bottom: -12px;
 }

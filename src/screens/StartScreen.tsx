@@ -55,7 +55,7 @@ function CharacterPicker({ current, onStart, onClose }: Props & { onClose: () =>
               className={`picker-option${picked === c ? ' picker-selected' : ''}`}
               onClick={() => setPicked(c)}
             >
-              <img src={characterSrc(c, 'hello')} alt="" width={160} height={160} />
+              <img src={characterSrc(c, 'hello')} alt="" width={190} height={190} />
               {picked === c && (
                 <span className="picker-check" aria-hidden="true">
                   ✓
