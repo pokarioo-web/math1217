@@ -54,8 +54,9 @@ describe('분수 모드 (D24: 분모 먼저)', () => {
     expect(type(['/', 'clear'])).toEqual(EMPTY_INPUT);
   });
 
-  it('대분수 모드에서 C는 칸만 비우고 대분수 모드는 그대로', () => {
-    expect(type(['mixed', '1', '/', '4', 'clear'])).toEqual({ ...EMPTY_INPUT, mode: 'mixed' });
+  it('대분수 모드에서도 C를 누르면 대분수 모드가 꺼진다', () => {
+    expect(type(['mixed', '1', '/', '4', 'clear'])).toEqual(EMPTY_INPUT);
+    expect(type(['mixed', 'clear'])).toEqual(EMPTY_INPUT);
   });
 
   it('비·소수를 쓰는 중에는 / 를 글자로 이어 붙인다', () => {
